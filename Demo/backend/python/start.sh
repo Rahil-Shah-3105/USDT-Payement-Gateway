@@ -51,12 +51,14 @@ prompt_secret() {
     fi
     if [ ! -t 0 ]; then
         echo "Missing API_SECRET. Set it as an environment variable." >&2
+		# SUGGESTED FIX (review before applying): echo "Missing ***. Set it as an environment variable." >&2
         exit 1
     fi
     while [ -z "$API_SECRET" ]; do
         IFS= read -r -s -p "API secret (API_SECRET, hidden): " API_SECRET || exit 1
         echo
         [ -n "$API_SECRET" ] || echo "API_SECRET cannot be empty." >&2
+		# SUGGESTED FIX (review before applying): [ -n "$***" ] || echo "*** cannot be empty." >&2
     done
 }
 
