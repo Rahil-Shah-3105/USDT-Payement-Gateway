@@ -6,6 +6,8 @@ import json
 import re
 import time
 from decimal import Decimal
+import logging
+logger = logging.getLogger(__name__)
 
 
 def _unique_object(pairs):
@@ -140,4 +142,5 @@ def verify_callback(raw, signature, secret, now_ms=None):
         expected = digest(canonical_fields(body), secret)
         return hmac.compare_digest(expected, signature.lower())
     except (ValueError, TypeError, UnicodeError, RecursionError):
+        logger.error("PCI-AUDIT [PCI-DSS 4.0.1 Req. 11.5.2 / 10.3.4] action=integrity.check outcome=failure op=verify_callback reason=ValueError", extra={"event.action": "integrity.check", "event.category": "file", "event.outcome": "failure", "compliance.controls": ["LC-EVT-INTEGRITY-CHECK"]})
         return False
