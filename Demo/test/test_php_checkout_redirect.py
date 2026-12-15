@@ -10,6 +10,8 @@ import threading
 import time
 import unittest
 import urllib.request
+import logging
+logging.basicConfig(level=logging.INFO)
 
 CHECKOUT = ('https://cashier.example/checkout/1949695024925671424'
             '?x-digitalshield-temp-token=demo.token.value&extra=a%2Fb&extra=second')
